@@ -1,7 +1,1 @@
-{
-    "name": "AdSlicer",
-    "compatibility_date": "2026-12-09",
-    "assets": {
-        "directory": "."
-    }
-}
+{   "name": "adslicer-website",   "compatibility_date": "2026-12-09",   "assets": { "directory": "./public_website" } }
