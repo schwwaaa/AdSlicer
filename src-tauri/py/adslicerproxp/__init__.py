@@ -1,1 +1,0 @@
-# AdSlicerProXP Python package

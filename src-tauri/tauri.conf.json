@@ -2,14 +2,14 @@
     "$schema": "https://schema.tauri.app/config/2",
     "identifier": "net.schwwaaa.adslicer",
     "productName": "AdSlicer",
-    "version": "0.1.0",
+    "version": "1.0.1",
     "build": {
         "frontendDist": "../src"
     },
     "app": {
         "withGlobalTauri": true,
         "security": {
-            "csp": null
+            "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src ipc: http://ipc.localhost; frame-src https://adslicer.schwwaaa.net; object-src 'none'; base-uri 'self'"
         },
         "windows": [
             {

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/schwwaaa/AdSlicer/blob/main/docs/assets/adslicer-icon-256.png?raw=true" width="176" alt="AdSlicer film-eye logo">
+  <img src="public_website/assets/adslicer-icon-256.png" width="176" alt="AdSlicer film-eye logo">
 </p>
 
 <h1 align="center">AdSlicer</h1>
@@ -19,7 +19,7 @@
   <a href="#quick-start">Quick Start</a> ·
   <a href="#how-it-works">How It Works</a> ·
   <a href="#building-from-source">Build</a> ·
-  <a href="docs/index.html">Help Documentation</a> ·
+  <a href="https://adslicer.schwwaaa.net">Help Documentation</a> ·
   <a href="https://github.com/schwwaaa/AdSlicer/issues">Issues</a>
 </p>
 
@@ -30,7 +30,7 @@ AdSlicer turns a full-length recording into a structured, reproducible segmentat
 It is designed for difficult analog sources—not only clean digital broadcasts. VHS noise, unstable black levels, short separators, imperfect timing, and inconsistent audio floors are treated as expected input conditions rather than edge cases.
 
 <p align="center">
-  <img src="docs/preview.png" width="100%" alt="AdSlicer help interface with Windows 95 inspired styling">
+  <img src="public_website/preview.png" width="100%" alt="AdSlicer help interface with Windows 95 inspired styling">
 </p>
 
 ## Project status
@@ -100,7 +100,7 @@ Most users should not need Advanced / Compatibility. The Activity Log defaults t
 
 ## Help documentation
 
-The bundled `docs/` site contains deeper tuning guidance, diagnostic/dataset references, use cases, and build information for the smaller percentage of users who need it. It can be opened directly or published through GitHub Pages.
+The help site at **[adslicer.schwwaaa.net](https://adslicer.schwwaaa.net)** (source in `public_website/`, deployed to Cloudflare by `wrangler.jsonc`) contains deeper tuning guidance, diagnostic/dataset references, use cases, and build information for the smaller percentage of users who need it. The app's Help menu opens the same pages.
 
 ## Building from source
 
@@ -151,9 +151,10 @@ The build script also contains Linux sidecar setup and platform detection suppor
 
 ```text
 .
-├── docs/                  Help website and visual assets
+├── public_website/        Help website (adslicer.schwwaaa.net) and development notes
 ├── src/                   HTML/CSS/JavaScript application interface
 ├── src-tauri/
+│   ├── examples/          OpenCV validation tools (CV-1 to CV-7); shared modules in examples/common/
 │   ├── presets/           Built-in detection presets
 │   ├── src/adslicer/      Detection, planning, logging, and export engine
 │   ├── icons/             Application bundle icons
@@ -289,7 +290,7 @@ Run the complete synthetic regression with:
 ./test-opencv.sh --synthetic
 ```
 
-See `docs/development/CV3_UNIFIED_TESTING.md` for details.
+See `public_website/development/CV3_UNIFIED_TESTING.md` for details.
 
 ---
 
@@ -341,7 +342,7 @@ cv-test-output/<source>/06-structural-segmentation/renders/
 ```
 
 Use `--segment-render-mode complete|every|both|none` to control those disposable validation
-renders. See `docs/development/CV6_STRUCTURAL_SEGMENTATION.md`.
+renders. See `public_website/development/CV6_STRUCTURAL_SEGMENTATION.md`.
 
 ## CV-6.1 raised-black recovery
 

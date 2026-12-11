@@ -1,0 +1,48 @@
+# Builds the app and runs the tests on every push and pull request:
+# unit tests, every OpenCV example, and the CV-7 synthetic regression suite
+# (both segmentation policies must keep 100% source coverage).
+#
+# Linux only for now. Windows and macOS installers are still built and checked
+# by hand (see RELEASE_BUILD.md); this job is the Linux validation of the
+# OpenCV analysis engine.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: System packages (OpenCV, clang, FFmpeg, Tauri)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q libopencv-dev clang libclang-dev ffmpeg \
+            libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev
+
+      - name: FFmpeg sidecars from the system FFmpeg
+        # Tauri needs the externalBin files to exist at build time; releases use
+        # the static builds that build.sh downloads.
+        run: |
+          mkdir -p src-tauri/binaries
+          cp "$(which ffmpeg)"  src-tauri/binaries/ffmpeg-x86_64-unknown-linux-gnu
+          cp "$(which ffprobe)" src-tauri/binaries/ffprobe-x86_64-unknown-linux-gnu
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            src-tauri/target
+          key: cargo-${{ runner.os }}-${{ hashFiles('src-tauri/Cargo.lock') }}
+
+      - name: Build and unit tests
+        working-directory: src-tauri
+        run: cargo test --locked
+
+      - name: CV-7 synthetic regression
+        run: ./test-opencv.sh --synthetic

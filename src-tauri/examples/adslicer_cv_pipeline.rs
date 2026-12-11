@@ -1,4 +1,4 @@
-#[path = "adslicer_cv_modules.rs"]
+#[path = "common/adslicer_cv_modules.rs"]
 mod adslicer;
 
 use anyhow::{anyhow, Result};

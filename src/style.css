@@ -2,7 +2,18 @@
    AdSlicer — Late 90s / Win98 Broadcast Software Theme
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap');
+/* Fonts are bundled (SIL Open Font License, see fonts/OFL-*.txt) so the app
+   makes no network request to Google Fonts and works offline. */
+@font-face {
+  font-family: 'VT323';
+  src: url('fonts/VT323-Regular.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Share Tech Mono';
+  src: url('fonts/ShareTechMono-Regular.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 

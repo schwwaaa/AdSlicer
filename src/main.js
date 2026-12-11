@@ -1,3 +1,13 @@
+// The app's version lives in one place: "version" in src-tauri/tauri.conf.json.
+// The fallback below is only shown until Tauri answers (or outside Tauri).
+let APP_VERSION = "1.0.1";
+window.__TAURI__?.app?.getVersion?.().then((v) => {
+  APP_VERSION = v;
+  document.querySelectorAll("[data-app-version]").forEach((el) => {
+    el.textContent = (el.dataset.appVersion || "") + v;
+  });
+}).catch(() => {});
+
 /* ============================================================
    AdSlicer — Frontend Logic
    ============================================================ */
@@ -1411,10 +1421,10 @@ function handleMenuAction(action) {
     case "preset-save":        openSavePresetModal(); break;
     case "preset-open-folder": openPresetsFolder(); break;
     case "preset-reload":      loadPresetsMenu(); break;
-    case "help-docs":    openModal("https://schwwaaa.github.io/AdSlicer", "Documentation"); break;
+    case "help-docs":    openModal("https://adslicer.schwwaaa.net/", "Documentation"); break;
     case "help-faq":
-    case "help-tips":    openModal("https://schwwaaa.github.io/AdSlicer/", "Tips & Tricks"); break;
-    case "help-usecases": openModal("https://schwwaaa.github.io/AdSlicer-docs/use-cases/", "Use Cases"); break;
+    case "help-tips":    openModal("https://adslicer.schwwaaa.net/#tips", "Tips & Tricks"); break;
+    case "help-usecases": openModal("https://adslicer.schwwaaa.net/#usecases", "Use Cases"); break;
     case "help-about":   showAbout(); break;
     default: break;
   }
@@ -1479,7 +1489,7 @@ function syncVerbosityCheck(active) {
 
 function showAbout() {
   logBlank();
-  logLine("header", "  AdSlicer  v0.1.0");
+  logLine("header", `  AdSlicer  v${APP_VERSION}`);
   logLine("system", "  Automatic Archival Video Segmenter");
   logLine("system", "  ─────────────────────────────────────");
   logLine("system", "  Structural segmentation for VHS + broadcast");
@@ -1908,7 +1918,7 @@ setupProgressStreams();
   logLine("header", "  / _ \\ / _` \\___ \\| | |/ __/ _ \\ '__|");
   logLine("header", " / ___ \\ (_| |___) | | | (_|  __/ |");
   logLine("header", "/_/   \\_\\__,_|____/|_|_|\\___\\___|_|");
-  logLine("system", "  v0.1.0  //  AUTOMATIC ARCHIVAL VIDEO SEGMENTER");
+  logLine("system", `  v${APP_VERSION}  //  AUTOMATIC ARCHIVAL VIDEO SEGMENTER`);
   logBlank();
   logLine("system", `[${timestamp()}]  ◆  Ready.`);
   logBlank();
